@@ -1,0 +1,97 @@
+{
+  "OCR": {
+    "PrimaryProvider": "ZhipuAI",
+    "FallbackProviders": [
+      "BaiduOCR",
+      "TencentOCR"
+    ],
+    "MaxFileSizeMB": 8,
+    "SupportedFormats": [
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".bmp"
+    ],
+    "Language": "CHN_ENG",
+    "EnableConfidence": true,
+    "RetryAttempts": 3,
+    "RetryDelaySeconds": 2
+  },
+  "BackgroundCheck": {
+    "UseAgentReach": true,
+    "SearchDepth": "comprehensive",
+    "RiskThreshold": 60,
+    "EnableNewsSearch": true,
+    "EnableLegalCheck": true,
+    "EnableFinancialCheck": false,
+    "MaxNewsItems": 10,
+    "SearchTimeoutSeconds": 30
+  },
+  "Output": {
+    "Formats": [
+      "JSON",
+      "CSV",
+      "PDF"
+    ],
+    "IncludeRawOCR": true,
+    "SaveIntermediateFiles": false,
+    "OutputDirectory": "./Output",
+    "TimestampFormat": "yyyy-MM-dd_HHmmss",
+    "CompressOutput": false
+  },
+  "Logging": {
+    "Level": "Info",
+    "LogDirectory": "./Logs",
+    "MaxLogFiles": 10,
+    "MaxLogSizeMB": 10,
+    "EnableConsoleOutput": true,
+    "EnableFileOutput": true,
+    "LogFormat": "[{Timestamp}] [{Level}] {Message}"
+  },
+  "Telegram": {
+    "EnableIntegration": false,
+    "BotToken": "",
+    "AllowedChatIds": [],
+    "AutoDownloadImages": true,
+    "ResponseFormat": "Markdown"
+  },
+  "Security": {
+    "EncryptSensitiveData": false,
+    "MaskAPIKeysInLogs": true,
+    "ValidateImageContent": true,
+    "MaxConcurrentProcesses": 3
+  },
+  "Performance": {
+    "EnableCaching": true,
+    "CacheTTLHours": 24,
+    "MaxCacheSizeMB": 100,
+    "ParallelProcessing": false,
+    "BatchProcessing": true,
+    "BatchSize": 5
+  },
+  "APIKeys": {
+    "ZhipuAI": "YOUR_ZHIPU_API_KEY_HERE",
+    "BaiduOCR": {
+      "APIKey": "YOUR_BAIDU_API_KEY_HERE",
+      "SecretKey": "YOUR_BAIDU_SECRET_KEY_HERE"
+    },
+    "TencentOCR": {
+      "SecretId": "YOUR_TENCENT_SECRET_ID_HERE",
+      "SecretKey": "YOUR_TENCENT_SECRET_KEY_HERE"
+    },
+    "AgentReach": {
+      "InstallPath": "",
+      "PythonPath": "python"
+    }
+  },
+  "Validation": {
+    "MinimumOCRConfidence": 50,
+    "MinimumParseConfidence": 40,
+    "RequiredFields": [
+      "CompanyName"
+    ],
+    "PhoneValidation": true,
+    "EmailValidation": true,
+    "WebsiteValidation": true
+  }
+}
